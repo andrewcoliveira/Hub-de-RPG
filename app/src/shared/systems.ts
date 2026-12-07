@@ -78,4 +78,15 @@ export const SYSTEMS: SystemDef[] = [
       { kind: "ficha", title: "Criador de Fichas", desc: "Atributos, antecedentes, habilidades, Redenção, montaria e equipamento", href: "sacramento/ficha.html" },
     ],
   },
+  {
+    key: "vampiro",
+    name: "Vampiro: A Máscara",
+    tags: ["Horror pessoal", "d10", "5ª edição"],
+    desc: "Membros da Camarilla e Anarquistas lutando contra a Besta, a Segunda Inquisição e uns contra os outros.",
+    color: "var(--sys-vampiro)",
+    banner: '<path d="M60 18c-14 0-24 9-24 21 0 14 12 22 24 22s24-8 24-22c0-12-10-21-24-21z"/><path d="M60 61v40M60 78c-10-8-20-6-26 0 8 4 18 5 26 0zM60 90c10-8 20-6 26 0-8 4-18 5-26 0z"/>',
+    tools: [
+      { kind: "ficha", title: "Criador de Fichas", desc: "Clã, Atributos, Perícias, predador, Disciplinas, Vantagens e Convicções", href: "vampiro/ficha.html" },
+    ],
+  },
 ];

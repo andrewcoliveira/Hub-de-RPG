@@ -11,12 +11,13 @@ Ferramentas para mestres e jogadores de RPG, reunidas em um só lugar.
 | 7º Mar | Criador de Fichas | `setimo-mar/index.html` |
 | Ordem Paranormal | Criador de Fichas | `ordem-paranormal/ficha.html` |
 | Sacramento | Criador de Fichas | `sacramento/ficha.html` |
+| Vampiro: A Máscara | Criador de Fichas | `vampiro/ficha.html` |
 
 A página inicial (`index.html`) é neutra: lista os sistemas e tem um rolador rápido de dados (d4 a d100).
 
 ## Como o projeto é organizado
 
-Todo o site é **um único app** Vite + React + TypeScript, com várias páginas. O código-fonte fica em `app/`; o build vai para a **raiz do repositório**, que é publicada como está pelo GitHub Pages (por isso `index.html`, `assets/`, `imperio-de-jade/`, `setimo-mar/`, `ordem-paranormal/` e `sacramento/` na raiz são arquivos gerados — não edite à mão).
+Todo o site é **um único app** Vite + React + TypeScript, com várias páginas. O código-fonte fica em `app/`; o build vai para a **raiz do repositório**, que é publicada como está pelo GitHub Pages (por isso `index.html`, `assets/`, `imperio-de-jade/`, `setimo-mar/`, `ordem-paranormal/`, `sacramento/` e `vampiro/` na raiz são arquivos gerados — não edite à mão).
 
 ```
 app/                              código-fonte (Vite + React + TypeScript)
@@ -26,6 +27,7 @@ app/                              código-fonte (Vite + React + TypeScript)
   setimo-mar/index.html
   ordem-paranormal/ficha.html
   sacramento/ficha.html
+  vampiro/ficha.html
   site.config.mjs                 lista de páginas e do que o build gera na raiz
   public/                         copiado tal qual (favicon, .nojekyll)
   src/
@@ -51,6 +53,11 @@ app/                              código-fonte (Vite + React + TypeScript)
                                   trilhas de Redenção e o Grande Catálogo de Equipamento
         ficha/views/, FichaApp    telas
         styles/, components/      CSS (cartaz de faroeste) e moldura das páginas
+      vampiro/
+        ficha/engine/             regras do capítulo Characters (5ª ed.) + dados: clãs,
+                                  Disciplinas e 88 poderes, rituais, predadores e Vantagens
+        ficha/views/, FichaApp    telas
+        styles/, components/      CSS (gótico) e moldura das páginas
   tests/                          testes (Vitest) por sistema + hub
 index.html, assets/, …            build publicado (gerado)
 docs/                             especificações e planos
@@ -95,8 +102,12 @@ Segue o "Passo a passo para criar seu agente" do livro de regras (v1.3) em oito 
 
 Segue o Capítulo 1 do livro básico em oito etapas: conceito e nível (1 a 6, com a tabela de XP), atributos (4 pontos entre Físico, Velocidade, Intelecto e Coragem, que mudam Vida, Movimentos, Antecedentes e Ações de Combate), antecedentes (4 + Intelecto, máximo 2 no nível 1), as 30 habilidades de Combate e de Profissão (com as tabelas que melhoram no nível), a Trilha de Redenção (as 6 do livro ou uma própria, com os passos marcáveis), a montaria (Potência, Resistência e Fidelidade) e a compra do equipamento inicial com $200 pelo preço máximo, controlando as 10 linhas da mochila e as armas no coldre. Círculos de Vida e de Dor, Defesa e Iniciativa são calculados ao vivo. A ficha fica salva no navegador, pode ser impressa/salva em PDF, copiada como texto e exportada/importada em JSON. Cada etapa tem link direto, por exemplo `ficha.html#equipamento`.
 
+## Criador de Fichas (Vampiro: A Máscara)
+
+Segue o capítulo de criação de personagem do livro básico da 5ª edição em dez etapas: conceito e Mar do Tempo (cria, neófito ou ancilla, com a Geração e a Potência de Sangue correspondentes), clã (com Perdição, Severidade e Compulsão), Atributos (4/3/3/3/2/2/2/2/1), Perícias (as três distribuições rápidas e as especializações grátis), tipo de predador, Disciplinas (2 + 1 pontos, um poder por ponto, amálgamas, rituais de Feitiçaria de Sangue e fórmulas de Alquimia), Vantagens e Defeitos (7 pontos e 2 de Defeitos, mais os de sangue-ralo), Convicções e Pedras de Toque, e o gasto de experiência de neófitos e ancillae com a tabela de custos do livro. Vitalidade, Força de Vontade, Humanidade e os efeitos da Potência de Sangue são calculados ao vivo. Os termos aparecem em português com o original do livro em inglês. A ficha fica salva no navegador, pode ser impressa/salva em PDF, copiada como texto e exportada/importada em JSON. Cada etapa tem link direto, por exemplo `ficha.html#disciplinas`.
+
 ---
 
-Ferramentas de fã, sem vínculo oficial. Império de Jade pertence à [Jambô Editora](https://jamboeditora.com.br). Ordem Paranormal RPG pertence a Cellbit e à Jambô Editora. Sacramento RPG é de Calango e Mineiro, publicado pela Jambô Editora. 7º Mar e demais marcas citadas pertencem aos seus respectivos detentores.
+Ferramentas de fã, sem vínculo oficial. Império de Jade pertence à [Jambô Editora](https://jamboeditora.com.br). Ordem Paranormal RPG pertence a Cellbit e à Jambô Editora. Sacramento RPG é de Calango e Mineiro, publicado pela Jambô Editora. Vampiro: A Máscara pertence à Paradox Interactive. 7º Mar e demais marcas citadas pertencem aos seus respectivos detentores.
 
 **Criado por _Andrew Canto Oliveira_.**
