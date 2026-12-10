@@ -2,8 +2,9 @@
 //  11 · FICHA FINAL — Ficha de Agente, impressão, texto e JSON
 // ══════════════════════════════════════════════════════════════════
 
-import { useRef, useState } from "react";
-import { copyText, downloadBlob, downloadJson, slugify } from "@/shared/browser";
+import { useRef } from "react";
+import { copyText, downloadJson, slugify } from "@/shared/browser";
+import { PdfButton } from "@/shared/components/PdfButton";
 import { readTheme } from "@/shared/theme";
 import { toast } from "@/shared/components/Toaster";
 import {
@@ -220,22 +221,7 @@ export function FichaStep() {
   const s = useScp();
   const replace = useFicha((x) => x.replace);
   const fileRef = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
   const ready = sheetReady(s);
-
-  /** PDF de verdade, com campos editáveis, no tema em uso (claro ou escuro). */
-  async function downloadPdf() {
-    setBusy(true);
-    try {
-      const { makeSheetPdf, pdfFileName } = await import("../pdf");
-      downloadBlob(pdfFileName(s), await makeSheetPdf(s, readTheme()));
-      toast("PDF baixado: dá para editar os campos em qualquer leitor de PDF");
-    } catch {
-      toast("Não foi possível gerar o PDF. Tente de novo ou use Imprimir.");
-    } finally {
-      setBusy(false);
-    }
-  }
 
   function exportSheet() {
     downloadJson(`${slugify(s.name, "agente")}.json`, { app: "scp-cthulhu-ficha", version: 1, state: s });
@@ -265,11 +251,7 @@ export function FichaStep() {
   return (
     <>
       <div className="sheet-actions no-print">
-        <button type="button" className="btn btn-primary" disabled={!ready || busy} aria-busy={busy} onClick={downloadPdf}
-          title="PDF preenchível no tema atual: dá para alterar valores, marcar perícias e escrever itens">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14l3 3 3-3" /></svg>
-          {busy ? "Gerando PDF…" : "Baixar PDF"}
-        </button>
+        <PdfButton disabled={!ready} build={() => import("../pdf").then((m) => m.makeSheetPdf(s, readTheme()))} />
         <button type="button" className="btn" disabled={!ready} onClick={() => window.print()}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 18H4v-7h16v7h-3M7 14h10v7H7z" /></svg>
           Imprimir

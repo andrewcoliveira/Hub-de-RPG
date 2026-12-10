@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { useFicha } from "@/systems/setimo-mar/store/ficha";
+import { PdfButton } from "@/shared/components/PdfButton";
 import { PillToggle } from "@/systems/setimo-mar/components/PillToggle";
 import { exportFicha, importFichaFromFile, printSheet } from "@/systems/setimo-mar/lib/persistIO";
 
@@ -65,6 +66,11 @@ export function TopBar() {
           accept="application/json,.json"
           hidden
           onChange={handleFileChange}
+        />
+        <PdfButton
+          className="sm-btn"
+          icon={<span aria-hidden="true">⎘</span>}
+          build={() => import("@/systems/setimo-mar/pdf").then((m) => m.makeSheetPdf(useFicha.getState().f))}
         />
         <button type="button" onClick={printSheet} className="sm-btn">
           <span aria-hidden="true">⎙</span> Imprimir

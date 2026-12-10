@@ -4,6 +4,8 @@
 
 import { useRef } from "react";
 import { copyText, downloadJson, slugify } from "@/shared/browser";
+import { PdfButton } from "@/shared/components/PdfButton";
+import { readTheme } from "@/shared/theme";
 import { toast } from "@/shared/components/Toaster";
 import {
   ATTRS, CLASSES, GRADES, SKILLS, activeParas, attrFinal, blankState, canCastRituals, carryCapacity, currentDefense,
@@ -205,9 +207,10 @@ export function FichaStep() {
   return (
     <>
       <div className="sheet-actions no-print">
-        <button type="button" className="btn btn-primary" disabled={!ready} onClick={() => window.print()}>
+        <PdfButton disabled={!ready} build={() => import("../pdf").then((m) => m.makeSheetPdf(s, readTheme()))} />
+        <button type="button" className="btn" disabled={!ready} onClick={() => window.print()}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 18H4v-7h16v7h-3M7 14h10v7H7z" /></svg>
-          Imprimir / PDF
+          Imprimir
         </button>
         <button type="button" className="btn" disabled={!ready} onClick={async () => toast((await copyText(sheetText(s))) ? "Ficha copiada como texto" : "Não foi possível copiar")}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></svg>

@@ -10,23 +10,20 @@ import {
   addWeapon, blankState, charFinal, hpMax, luckFinal, sanMax, sanStart, setAge, setAspectChoice, setChar, setEduCheck, setEra,
   setFunction, setMethod, skillValue, toggleAspect, toggleRitual, type Char, type ScpState,
 } from "@/systems/scp-cthulhu/ficha/engine";
-import { FONT_KEYS, buildSheetPdf, palette, pdfFileName, type FontBytes, type FontKey } from "@/systems/scp-cthulhu/ficha/pdf/sheetPdf";
-import { isWoff, woffToSfnt } from "@/systems/scp-cthulhu/ficha/pdf/woff";
+import { buildSheetPdf, palette, pdfFileName } from "@/systems/scp-cthulhu/ficha/pdf/sheetPdf";
+import type { FontSet } from "@/shared/pdf/kit";
+import { isWoff, woffToSfnt } from "@/shared/pdf/woff";
+import { fontSet, fs } from "../helpers/pdf";
 
-const FILES: Record<FontKey, string> = {
-  display: "barlow-condensed/files/barlow-condensed-latin-700-normal.woff",
-  sans: "ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff",
-  sansItalic: "ibm-plex-sans/files/ibm-plex-sans-latin-400-italic.woff",
-  sansSemi: "ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff",
-  sansBold: "ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff",
-  mono: "ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff",
-  monoSemi: "ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff",
-};
+const PLEX = "ibm-plex-sans", MONO = "ibm-plex-mono";
 
-let fonts: FontBytes;
+let fonts: FontSet;
 beforeAll(async () => {
-  const pairs = await Promise.all(FONT_KEYS.map(async (k) => [k, await woffToSfnt(readFileSync(resolve("node_modules/@fontsource", FILES[k])))] as const));
-  fonts = Object.fromEntries(pairs) as FontBytes;
+  const display = fs("barlow-condensed", "700-normal");
+  fonts = await fontSet({
+    display, title: display, body: fs(PLEX, "400-normal"), bodyBold: fs(PLEX, "700-normal"), italic: fs(PLEX, "400-italic"),
+    label: fs(MONO, "600-normal"), type: fs(MONO, "500-normal"),
+  });
 });
 
 /** Pesquisadora taumaturga com armas, uniformes, depósito e histórico. */
@@ -71,7 +68,7 @@ const textOf = (f: Awaited<ReturnType<typeof form>>["form"], name: string) => f.
 
 describe("WOFF → sfnt", () => {
   it("converte o WOFF do Fontsource numa fonte TrueType válida", async () => {
-    const raw = readFileSync(resolve("node_modules/@fontsource", FILES.sans));
+    const raw = readFileSync(resolve(fs(PLEX, "400-normal")));
     expect(isWoff(raw)).toBe(true);
     const sfnt = await woffToSfnt(raw);
     expect(isWoff(sfnt)).toBe(false);

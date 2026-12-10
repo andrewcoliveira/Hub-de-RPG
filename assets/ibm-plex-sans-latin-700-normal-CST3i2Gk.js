@@ -1,0 +1,1 @@
+const a=""+new URL("ibm-plex-sans-latin-400-normal-CYLoc0-x.woff",import.meta.url).href,o=""+new URL("ibm-plex-sans-latin-400-italic-CsGl1sm0.woff",import.meta.url).href,t=""+new URL("ibm-plex-sans-latin-700-normal-Bth3BMcD.woff",import.meta.url).href;export{a,t as b,o as i};
