@@ -12,12 +12,13 @@ Ferramentas para mestres e jogadores de RPG, reunidas em um só lugar.
 | Ordem Paranormal | Criador de Fichas | `ordem-paranormal/ficha.html` |
 | Sacramento | Criador de Fichas | `sacramento/ficha.html` |
 | Vampiro: A Máscara | Criador de Fichas | `vampiro/ficha.html` |
+| SCP-Cthulhu | Criador de Fichas | `scp-cthulhu/ficha.html` |
 
 A página inicial (`index.html`) é neutra: lista os sistemas e tem um rolador rápido de dados (d4 a d100).
 
 ## Como o projeto é organizado
 
-Todo o site é **um único app** Vite + React + TypeScript, com várias páginas. O código-fonte fica em `app/`; o build vai para a **raiz do repositório**, que é publicada como está pelo GitHub Pages (por isso `index.html`, `assets/`, `imperio-de-jade/`, `setimo-mar/`, `ordem-paranormal/`, `sacramento/` e `vampiro/` na raiz são arquivos gerados — não edite à mão).
+Todo o site é **um único app** Vite + React + TypeScript, com várias páginas. O código-fonte fica em `app/`; o build vai para a **raiz do repositório**, que é publicada como está pelo GitHub Pages (por isso `index.html`, `assets/`, `imperio-de-jade/`, `setimo-mar/`, `ordem-paranormal/`, `sacramento/`, `vampiro/` e `scp-cthulhu/` na raiz são arquivos gerados — não edite à mão).
 
 ```
 app/                              código-fonte (Vite + React + TypeScript)
@@ -28,6 +29,7 @@ app/                              código-fonte (Vite + React + TypeScript)
   ordem-paranormal/ficha.html
   sacramento/ficha.html
   vampiro/ficha.html
+  scp-cthulhu/ficha.html
   site.config.mjs                 lista de páginas e do que o build gera na raiz
   public/                         copiado tal qual (favicon, .nojekyll)
   src/
@@ -58,6 +60,11 @@ app/                              código-fonte (Vite + React + TypeScript)
                                   Disciplinas e 88 poderes, rituais, predadores e Vantagens
         ficha/views/, FichaApp    telas
         styles/, components/      CSS (gótico) e moldura das páginas
+      scp-cthulhu/
+        ficha/engine/             regras de Call of Cthulhu 7ª ed. + suplemento SCP: Funções,
+                                  Departamentos, Classes de Disrupção, Aspectos, uniformes
+        ficha/views/, FichaApp    telas
+        styles/, components/      CSS (arquivo da Fundação) e moldura das páginas
   tests/                          testes (Vitest) por sistema + hub
 index.html, assets/, …            build publicado (gerado)
 docs/                             especificações e planos
@@ -106,8 +113,12 @@ Segue o Capítulo 1 do livro básico em oito etapas: conceito e nível (1 a 6, c
 
 Segue o capítulo de criação de personagem do livro básico da 5ª edição em dez etapas: conceito e Mar do Tempo (cria, neófito ou ancilla, com a Geração e a Potência de Sangue correspondentes), clã (com Perdição, Severidade e Compulsão), Atributos (4/3/3/3/2/2/2/2/1), Perícias (as três distribuições rápidas e as especializações grátis), tipo de predador, Disciplinas (2 + 1 pontos, um poder por ponto, amálgamas, rituais de Feitiçaria de Sangue e fórmulas de Alquimia), Vantagens e Defeitos (7 pontos e 2 de Defeitos, mais os de sangue-ralo), Convicções e Pedras de Toque, e o gasto de experiência de neófitos e ancillae com a tabela de custos do livro. Vitalidade, Força de Vontade, Humanidade e os efeitos da Potência de Sangue são calculados ao vivo. Os termos aparecem em português com o original do livro em inglês. A ficha fica salva no navegador, pode ser impressa/salva em PDF, copiada como texto e exportada/importada em JSON. Cada etapa tem link direto, por exemplo `ficha.html#disciplinas`.
 
+## Criador de Fichas (SCP-Cthulhu)
+
+Segue os passos de criação do suplemento SCP-Cthulhu (universo SCP com as regras de Call of Cthulhu 7ª edição) em onze etapas: Era (1920 ou Moderna, que mudam as perícias, as armas, os uniformes e os nomes dos departamentos), características (rolando 3D6×5 e (2D6+6)×5 ou distribuindo 460 pontos, mais a Sorte), idade (perdas físicas, APA e MOV, e os testes de evolução de EDU em sequência), atributos derivados (PV, Sanidade, PM, Resistência Memética, MOV, Bônus de Dano e Corpo), Classe de Disrupção (Dark a Amida, com Aspectos, perícias e características extras), posição na Fundação (Departamento, Classe de Pessoal, Nível de Segurança e Título), Função (as 15 do suplemento ou uma ocupação do Livro do Guardião, com a fórmula de pontos e a faixa de Nível de Crédito), perícias (pontos ocupacionais e de interesse pessoal, limite de 90%), Aspectos (História, Talento, Poder e Desvantagem, com rituais do Taumaturgo Nato), equipamento (uniformes com Índice de Suspeita, armas, itens de uso diário, depósito e o catálogo da Fundação) e histórico. A ficha fica salva no navegador, pode ser impressa/salva em PDF, copiada como texto e exportada/importada em JSON. Cada etapa tem link direto, por exemplo `ficha.html#aspectos`.
+
 ---
 
-Ferramentas de fã, sem vínculo oficial. Império de Jade pertence à [Jambô Editora](https://jamboeditora.com.br). Ordem Paranormal RPG pertence a Cellbit e à Jambô Editora. Sacramento RPG é de Calango e Mineiro, publicado pela Jambô Editora. Vampiro: A Máscara pertence à Paradox Interactive. 7º Mar e demais marcas citadas pertencem aos seus respectivos detentores.
+Ferramentas de fã, sem vínculo oficial. Império de Jade pertence à [Jambô Editora](https://jamboeditora.com.br). Ordem Paranormal RPG pertence a Cellbit e à Jambô Editora. Sacramento RPG é de Calango e Mineiro, publicado pela Jambô Editora. Vampiro: A Máscara pertence à Paradox Interactive. Call of Cthulhu é marca da Chaosium Inc.; o universo SCP é da comunidade do [SCP Wiki](https://scp-wiki.wikidot.com), sob CC BY-SA 3.0. 7º Mar e demais marcas citadas pertencem aos seus respectivos detentores.
 
 **Criado por _Andrew Canto Oliveira_.**

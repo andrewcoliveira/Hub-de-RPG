@@ -89,4 +89,15 @@ export const SYSTEMS: SystemDef[] = [
       { kind: "ficha", title: "Criador de Fichas", desc: "Clã, Atributos, Perícias, predador, Disciplinas, Vantagens e Convicções", href: "vampiro/ficha.html" },
     ],
   },
+  {
+    key: "scp-cthulhu",
+    name: "SCP-Cthulhu",
+    tags: ["Horror anômalo", "d100", "CoC 7e"],
+    desc: "Agentes da Fundação SCP em 1920 ou na Era Moderna, com as regras de Call of Cthulhu: Sanidade, memes, antimemes e brechas de contenção.",
+    color: "var(--sys-scp)",
+    banner: '<circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="12"/><path d="M60 16v22M51 30l9 10 9-10"/><g transform="rotate(120 60 60)"><path d="M60 16v22M51 30l9 10 9-10"/></g><g transform="rotate(240 60 60)"><path d="M60 16v22M51 30l9 10 9-10"/></g>',
+    tools: [
+      { kind: "ficha", title: "Criador de Fichas", desc: "Era, características, idade, Disrupção, Função, perícias, Aspectos e uniformes", href: "scp-cthulhu/ficha.html" },
+    ],
+  },
 ];

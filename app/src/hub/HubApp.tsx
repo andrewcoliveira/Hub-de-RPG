@@ -199,7 +199,8 @@ export default function HubApp() {
         <p>Ferramentas feitas por fãs, sem vínculo oficial com as editoras.</p>
         <p className="footer-small">
           Império de Jade, Ordem Paranormal RPG e Sacramento RPG são publicados pela <a href="https://jamboeditora.com.br" target="_blank" rel="noopener">Jambô Editora</a>.
-          Vampiro: A Máscara pertence à Paradox Interactive. 7º Mar e demais marcas citadas pertencem aos seus respectivos detentores.
+          Vampiro: A Máscara pertence à Paradox Interactive. Call of Cthulhu é marca da Chaosium Inc.; o universo SCP é da comunidade do{" "}
+          <a href="https://scp-wiki.wikidot.com" target="_blank" rel="noopener">SCP Wiki</a> (CC BY-SA 3.0). 7º Mar e demais marcas citadas pertencem aos seus respectivos detentores.
         </p>
       </footer>
     </>

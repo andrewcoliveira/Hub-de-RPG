@@ -54,7 +54,11 @@ export async function copyText(text: string): Promise<boolean> {
 
 /** Baixa `data` como arquivo JSON. */
 export function downloadJson(fileName: string, data: unknown): void {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  downloadBlob(fileName, new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+}
+
+/** Baixa um Blob qualquer (PDF, imagem…) com o nome dado. */
+export function downloadBlob(fileName: string, blob: Blob): void {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = fileName;

@@ -20,6 +20,7 @@
   --sys-ordem: #a61e1e;
   --sys-sacramento: #a3401c;
   --sys-vampiro: #8b0f17;
+  --sys-scp: #3c4a54;
   --poly: rgba(34, 29, 23, 0.07);
   --shadow: 0 1px 2px rgba(34, 29, 23, 0.06), 0 12px 32px -12px rgba(34, 29, 23, 0.22);
   --radius: 18px;
@@ -45,6 +46,8 @@
     --sys-ordem: #e5484d;
     --sys-sacramento: #e0773f;
     --sys-vampiro: #e0404d;
+  --sys-scp: #9fb2bf;
+    --sys-scp: #9fb2bf;
     --poly: rgba(238, 231, 218, 0.06);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
     color-scheme: dark;

@@ -20,6 +20,7 @@ export const PAGES = [
   { name: "ordem-paranormal-ficha", html: "ordem-paranormal/ficha.html" },
   { name: "sacramento-ficha", html: "sacramento/ficha.html" },
   { name: "vampiro-ficha", html: "vampiro/ficha.html" },
+  { name: "scp-cthulhu-ficha", html: "scp-cthulhu/ficha.html" },
 ];
 
 /**
